@@ -105,7 +105,7 @@ See the full project guide in [`EMR_Warmup_Exercise_JoPACC/README.md`](EMR_Warmu
 Developed during the **JoPACC DA&BI Internship** by:
 - **Naser Aldeen Almagarbi**
 - **Emam Abu Haifa**
-- **Karmah**
+
 
 ### Source Repositories
 - [`0Emam0/EMR_Warmup_Exercise_JoPACC`](https://github.com/0Emam0/EMR_Warmup_Exercise_JoPACC)
