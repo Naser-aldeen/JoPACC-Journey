@@ -9,7 +9,15 @@ A unified repository bringing together the two stages of the **Data Analytics & 
 | Project Folder | Phase & Scope | Key Deliverables | Original Repository |
 | --- | --- | --- | --- |
 | [`EMR_Warmup_Exercise_JoPACC/`](EMR_Warmup_Exercise_JoPACC/) | **Phase 1 — Warm-Up & Public Data Study**<br>Collect, structure, and analyze JoPACC's public payment-system reports (Sep 2024 – Sep 2026) prior to EMR requirements. | Analysis-ready Monthly, Quarterly & Yearly Excel datasets, Python/OCR ETL pipeline, data dictionary, gap analysis, report redesigns, and stakeholder slide decks. | [`0Emam0/EMR_Warmup_Exercise_JoPACC`](https://github.com/0Emam0/EMR_Warmup_Exercise_JoPACC) |
-| [`EMR-Task/`](EMR-Task/) | **Phase 2 — Executive Monthly Report (EMR)**<br>End-to-end automated reporting pipeline for Finance and KMBA teams using SQL Server, Database Mail, HTML templates, and Power BI. | SQL Server backup, audited T-SQL KPI queries & Power BI semantic views, stored procedures for automated HTML executive emails, Power BI PBIP reports, and handover docs. | [`Naser-aldeen/EMR-Task`](https://github.com/Naser-aldeen/EMR-Task) |
+| [`EMR-Task/`](EMR-Task/) | **Phase 2 — Executive Monthly Report (EMR)**<br>End-to-end automated reporting pipeline for Finance and KMBA teams using SQL Server, Database Mail, HTML templates, and Power BI. | Custom Star-Schema SQL Server DWH (`EMR_Data`), audited T-SQL KPI queries & Power BI semantic views, stored procedures for automated HTML executive emails, Power BI PBIP reports, and handover docs. | [`Naser-aldeen/EMR-Task`](https://github.com/Naser-aldeen/EMR-Task) |
+
+---
+
+## Key Highlights & Contributions (Naser Aldeen)
+
+- **Phase 1 Ownership:** Owned the **24 Monthly Payment Reports** (Sep 2024 – Aug 2026) end-to-end — from OCR extraction & schema standardization to formula-driven Excel modeling, gap analysis, and presenting redesign recommendations to JoPACC's Data Team, Knowledge Management, and CEO.
+- **Data Warehouse Built from Scratch:** Because live production data was not accessible to interns, designed and built the **`EMR_Data` Data Warehouse from scratch using realistic, internally consistent dummy data** (daily granularity, Star Schema, loaded via SSIS) so the entire reporting stack works end-to-end and can be repointed directly to live tables.
+- **End-to-End Automated BI Pipeline:** Delivered centralized T-SQL reporting views, automated reconciliation checks, SQL Server Database Mail HTML executive digests, and PBIP/TMDL Power BI dashboards for Finance and KMBA.
 
 ---
 
@@ -26,7 +34,8 @@ JoPACC-Journey/
 │   ├── etl/                        # First-pass Python + Tesseract OCR extraction pipeline
 │   └── workbooks/                  # Per-report Excel outputs from first-pass extraction
 └── EMR-Task/
-    ├── README.md
+    ├── README.md                   # Full EMR architecture, DWH schema, email previews & run guide
+    ├── assets/                     # Rendered Finance & KMBA executive email preview PNGs
     ├── docs/                       # EMR documentation, Go-Live handover & presentation HTML
     └── EMR Task/
         ├── Data BackUp/            # SQL Server database backup (EMRBackupData.bak)
@@ -67,7 +76,9 @@ See the full project guide in [`EMR_Warmup_Exercise_JoPACC/README.md`](EMR_Warmu
 
 ## Project 2: [`EMR-Task`](EMR-Task/)
 
-> **Objective:** Deliver the automated **Executive Monthly Report (EMR)** solution for JoPACC's **Finance** and **KMBA** teams, combining a SQL Server reporting layer, Database Mail HTML executive digests, and Power BI dashboards.
+> **Objective:** Deliver the automated **Executive Monthly Report (EMR)** solution for JoPACC's **Finance** and **KMBA** teams, combining a custom Star-Schema SQL Server Data Warehouse (`EMR_Data`), Database Mail HTML executive digests, and Power BI dashboards.
+
+See the full project guide, architecture diagram, and rendered email previews in [`EMR-Task/README.md`](EMR-Task/README.md).
 
 ### Key Contents
 - **Documentation & Presentation** — [`EMR-Task/docs/`](EMR-Task/docs/)
@@ -93,9 +104,9 @@ See the full project guide in [`EMR_Warmup_Exercise_JoPACC/README.md`](EMR_Warmu
 
 ## Tech Stack
 
-- **Data Engineering & Extraction:** Python 3, PyYAML, Tesseract OCR, OpenPyXL / Pandas
+- **Data Engineering & Extraction:** Python 3, PyYAML, Tesseract OCR, OpenPyXL / Pandas, SSIS
 - **Spreadsheets & Reporting:** Microsoft Excel (`SUMIFS`-driven structured workbooks)
-- **Database & Automation:** Microsoft SQL Server (2017+), T-SQL Views, Stored Procedures, Database Mail
+- **Database & Automation:** Microsoft SQL Server (2017+), Star-Schema Data Warehousing, T-SQL Views, Stored Procedures, Database Mail
 - **Business Intelligence & Presentation:** Power BI (`.pbip`, `.SemanticModel` TMDL, `.Report`), HTML/CSS email & slide templates
 
 ---
